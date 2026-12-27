@@ -180,7 +180,6 @@ pageheading {
   align-items: baseline;
   position: relative;
   margin-bottom: 4px;
-  white-space: nowrap;
 }
 
 .scrollable-list li::before {
@@ -200,7 +199,14 @@ pageheading {
 }
 
 .scrollable-list .news-text {
-  flex: 0 0 auto;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.scrollable-list .news-text a {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
 }
 
 span.highlight {
@@ -369,7 +375,7 @@ td[bgcolor] {
 .paper-filters {
   margin: 0 0 4px;
   font-family: var(--mono-font);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .filter-chips {
@@ -380,7 +386,7 @@ td[bgcolor] {
 }
 
 .filter-chip {
-  padding: 2px 10px;
+  padding: 2px 7px;
   border: 1px solid var(--border-color);
   border-radius: 999px;
   background-color: var(--surface-color);
@@ -535,7 +541,6 @@ body.papers-filtered span.highlight {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  width: 100%;
   max-width: 900px;
   gap: 16px;
   margin: 16px auto 0;
@@ -662,6 +667,7 @@ table[width="100%"][align="center"] {
   table[width="900"] > tbody > tr > td,
   table[width="100%"][cellpadding="20"] td {
     display: block;
+    box-sizing: border-box;
     width: 100% !important;
     padding: 16px 18px !important;
   }
@@ -671,11 +677,21 @@ table[width="100%"][align="center"] {
   }
 
   .scrollable-list {
-    max-height: none;
+    max-height: min(16rem, 40vh);
   }
 
   .one {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .scrollable-list li {
+    display: block;
+  }
+
+  .scrollable-list li > strong:first-child {
+    margin-right: 1ch;
   }
 }
 
@@ -776,7 +792,7 @@ th {
       "alternateName": "mvp18",
       "url": "https://mvp18.github.io/",
       "image": "https://mvp18.github.io/images/profile_pics/circle/pic_0005.jpg",
-      "description": "Computer vision researcher and Ph.D. student at Johns Hopkins University, working on 3D reconstruction.",
+      "description": "3D vision researcher and Ph.D. student at Johns Hopkins University",
       "jobTitle": "Ph.D. Student",
       "hasOccupation": {
         "@type": "Occupation",
@@ -940,6 +956,7 @@ th {
                     <sectionheading>tail -f news.log</sectionheading>
                     <div class="scrollable-list">
                         <ul>
+                            <li><strong>[Dec 2026]</strong><span class="news-text">3 papers accepted to <a href="https://iclr.cc/Conferences/2027" target="_blank">ICLR 2027</a>! Check out <a href="https://honeycomb-surfels.github.io/" target="_blank">Honeycomb Surfels</a>, <a href="https://mvp18.github.io/3d-consistency-metrics/" target="_blank">3D metrics</a>, and <a href="https://astra-vision.github.io/NewtPhys/" target="_blank">NewtPhys</a>.</span></li>
                             <li><strong>[Jul 2026]</strong><span class="news-text">Attending <a href="https://icvss.dmi.unict.it/icvss2026/" target="_blank">ICVSS 2026</a> in Sicily, Italy.</span></li>
                             <li><strong>[Jun 2026]</strong><span class="news-text">Joined the <a href="https://www.nec-labs.com/research/media-analytics/" target="_blank">Media Analytics</a> group at <a href="https://www.nec-labs.com/" target="_blank">NEC Laboratories America</a> as a research intern.</span></li>
                             <li><strong>[May 2026]</strong><span class="news-text">Recognized as <a href="https://x.com/CVPR/status/2056432742208876945" target="_blank">outstanding reviewer</a> for CVPR 2026.</span></li>
@@ -977,6 +994,7 @@ th {
                 <button type="button" class="filter-chip" data-filter="topic" data-value="3d-reconstruction" aria-pressed="false">3D Reconstruction <span class="chip-count"></span></button>
                 <button type="button" class="filter-chip" data-filter="topic" data-value="3d-understanding" aria-pressed="false">3D Understanding &amp; Evaluation <span class="chip-count"></span></button>
                 <button type="button" class="filter-chip" data-filter="topic" data-value="recognition-retrieval" aria-pressed="false">Recognition &amp; Retrieval <span class="chip-count"></span></button>
+                <button type="button" class="filter-chip" data-filter="topic" data-value="continual-learning" aria-pressed="false">Continual Learning <span class="chip-count"></span></button>
               </div>
               <div class="filter-chips" role="group" aria-label="Filter papers by type">
                 <button type="button" class="filter-chip" data-filter="type" data-value="all" aria-pressed="true">All types</button>
@@ -990,11 +1008,11 @@ th {
         </tr>
       </tbody></table>
 
-      <div><em>* denotes equal contribution</em></div>
+      <div><em>* equal contribution &middot; &dagger; equal advising</em></div>
 
-      <!-- Papers, newest first. Each one's data-topics (space-separated) and data-type drive the filter chips above. -->
+      <!-- Each paper's data-topics (space-separated) and data-type drive the filter chips above. -->
       <div id="paper-list" class="paper-list">
-      <table class="paper-entry hover-video-table joint-cycle" data-joint-cycle="hexels" data-topics="3d-reconstruction" data-type="preprint" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+      <table class="paper-entry hover-video-table joint-cycle" data-joint-cycle="hexels" data-topics="3d-reconstruction" data-type="conference" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
         <tr bgcolor="#ffffd0">
           <td style="padding:20px;width:25%;vertical-align:middle">
             <div class="ntp-teaser" style="aspect-ratio: 2 / 1;">
@@ -1013,12 +1031,13 @@ th {
             </span>
             <a href="https://www.cs.jhu.edu/~ayuille/" target="_blank">Alan Yuille</a>
             <br>
-            <span class="venue-badge">arXiv 2026</span>
+            <span class="venue-badge">ICLR 2027</span>
             <br>
 
               <div class="paper" id="hexels">
               <a href="javascript:toggleblock('hexelsabs')"><font color="red">abstract</font></a> /
               <a shape="rect" href="javascript:togglebib('hexels')" class="togglebib"><font color="red">bibtex</font></a> /
+              <a href="https://openreview.net/forum?id=KUjVE2PX2w" target="_blank"><font color="red">proceedings</font></a> /
               <a href="https://arxiv.org/abs/2610.37668" target="_blank"><font color="red">arXiv</font></a> /
               <a href="https://github.com/honeycomb-surfels/hexels" target="_blank"><font color="red">code</font></a> /
               <a href="https://honeycomb-surfels.github.io/" target="_blank"><font color="red">project page</font></a> /
@@ -1040,6 +1059,91 @@ th {
       </pre>
               </div>
               <p class="paper-tldr"><i>Hexagonal primitives with a linear color field cover smooth, near-planar regions with fewer and more expressive surface elements, pushing the quality-efficiency Pareto frontier across novel view synthesis, surface reconstruction and 2D images.</i></p>
+          </td>
+        </tr>
+      </table>
+
+	      <table class="paper-entry hover-video-table joint-cycle" data-joint-cycle="syscon3d" data-topics="3d-understanding" data-type="conference" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+	        <tr bgcolor="#ffffd0">
+	          <td style="padding:20px;width:25%;vertical-align:middle">
+	            <div class="ntp-teaser">
+	              <img class="teaser-poster" src="pubs/syscon3d_teaser.jpg" alt="Teaser figure: learned 3D backbones hallucinate dense geometry on cross-scene, repeated, and Gaussian-noise inputs.">
+	              <video class="teaser-video" muted loop playsinline webkit-playsinline preload="metadata">
+	                <source src="pubs/syscon3d_teaser.mp4" type="video/mp4">
+	                Your browser does not support the video tag.
+	              </video>
+	            </div>
+	          </td>
+	          <td width="67%" valign="top">
+	            <papertitle>Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</papertitle><br>
+	            <span class="joint-authors" data-joint-container="syscon3d">
+	              <span class="joint-author" data-group="syscon3d"><strong>Soumava Paul*</strong>,&nbsp;</span>
+	              <span class="joint-author" data-group="syscon3d"><a href="https://toshi2k2.github.io/" target="_blank">Prakhar Kaushik*</a>,&nbsp;</span>
+	            </span>
+	            <a href="https://www.cs.jhu.edu/~ayuille/" target="_blank">Alan Yuille</a>
+	            <br>
+	            <span class="venue-badge">ICLR 2027</span>
+	            <br>
+
+	              <div class="paper" id="syscon3d">
+	              <a href="javascript:toggleblock('syscon3dabs')"><font color="red">abstract</font></a> /
+	              <a shape="rect" href="javascript:togglebib('syscon3d')" class="togglebib"><font color="red">bibtex</font></a> /
+	              <a href="https://openreview.net/forum?id=aFYfsGf69Z" target="_blank"><font color="red">proceedings</font></a> /
+	              <a href="https://arxiv.org/abs/2605.18754" target="_blank"><font color="red">arXiv</font></a> /
+	              <a href="https://github.com/mvp18/3DConsistency-metrics" target="_blank"><font color="red">code</font></a> /
+	              <a href="https://mvp18.github.io/3d-consistency-metrics/" target="_blank"><font color="red">project page</font></a>
+	              <br>
+
+	              <p align="justify"> <i id="syscon3dabs" class="paper-abstract">Multiview 3D evaluation assumes that the images being scored are observations of one static 3D scene. This assumption can fail in NVS and sparse-view reconstruction: inputs or generated outputs may contain artifacts, outlier frames, repeated views, or noise, yet still receive high 3D consistency scores. Existing reference-based metrics require ground truth, while ground-truth-free metrics such as MEt3R depend on learned reconstruction backbones whose failure modes are poorly characterized. We study this reliability problem by comparing neural reconstruction priors with classical geometric verification. We introduce SysCON3D, a controlled robustness benchmark for multiview 3D consistency, and a parametric family that decomposes neural metrics into backbone, residual, and aggregation components. This family recovers MEt3R and yields variants up to 3&times; more robust. Our analysis shows that VGGT, MASt3R, DUSt3R, and Fast3R can hallucinate dense geometry and cross-view support for unrelated scenes, repeated images, and random noise. We introduce COLMAP-based metrics that use matches, registration, dense support, and reconstruction failure as failure-aware consistency signals. On real NVS outputs and a structured human study, these metrics achieve up to 4&times; higher correlation with human judgments than MEt3R.</i></p>
+
+    <pre xml:space="preserve">
+      @article{paul2026views,
+        title={Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate},
+        author={Paul, Soumava and Kaushik, Prakhar and Yuille, Alan},
+        journal={arXiv preprint arXiv:2605.18754},
+        year={2026}
+      }
+    </pre>
+	              </div>
+	              <p class="paper-tldr"><i>An automatic, ground-truth-free way to judge whether multi-view images are consistent with one 3D scene.</i></p>
+	          </td>
+	        </tr>
+	      </table>
+
+      <table class="paper-entry" data-topics="continual-learning" data-type="workshop" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+        <tr>
+          <td style="padding:20px;width:25%;vertical-align:middle">
+            <a href="pubs/activation_modulation.png" target="_blank" title="View Figure 1 at full size">
+              <img class="ntp-teaser" src="pubs/activation_modulation.png" width="1620" height="820" style="aspect-ratio: auto; cursor: zoom-in;" alt="Figure 1. A sparse encoder and decoder modulate a transformer layer. After each task, the model stores important activation directions and discards the inputs.">
+            </a>
+          </td>
+          <td width="67%" valign="top">
+            <papertitle>Continual Learning via Activation Modulation</papertitle><br>
+            <a href="https://mehshlok.github.io/" target="_blank">Shlok Mehendale</a>,
+            <strong>Soumava Paul</strong>,
+            <a href="https://toshi2k2.github.io/" target="_blank">Prakhar Kaushik</a>,
+            <a href="https://shra1-25.github.io/" target="_blank">Shravan Chaudhari</a><sup>&dagger;</sup>,
+            <a href="https://www.cs.jhu.edu/~ayuille/" target="_blank">Alan Yuille</a><sup>&dagger;</sup>
+            <br>
+            <a href="https://www.continualcausality.com/" target="_blank"><span class="venue-badge">AAAI 2027 Continual Causality Bridge</span></a>
+            <br>
+
+            <div class="paper" id="activation-modulation">
+              <a href="javascript:toggleblock('activation-modulation-abs')"><font color="red">abstract</font></a> /
+              <a href="javascript:togglebib('activation-modulation')" class="togglebib"><font color="red">bibtex</font></a> /
+              <a href="https://arxiv.org/abs/2612.30544" target="_blank"><font color="red">arXiv</font></a>
+              <br>
+
+              <p align="justify"><i id="activation-modulation-abs" class="paper-abstract">Continual learning methods often preserve earlier performance by constraining parameter updates, but the internal changes that account for forgetting and the information preserved by such constraints remain incompletely characterized. We study task-loss gradients at intermediate activations as a way to diagnose these changes and constrain subsequent learning in pretrained transformers. In BERT, restoring gradient-selected directions recovers 72--93% of lost accuracy while accounting for only 7--12% of activation drift under full fine-tuning. A local analysis derives a worst-case first-order sensitivity bound and examines how feature learning limits its accuracy. During subsequent training, constraining these directions reduces average forgetting by 22% on the 15-task Long Sequence benchmark with Qwen3-1.7B, relative to unconstrained training. On ConCon, gradient projection improves earlier-task accuracy, while unconfounded accuracy remains near chance. Together, these findings connect an intervention-based diagnosis of forgetting to a training-time constraint without replay.</i></p>
+
+              <pre xml:space="preserve">@article{mehendale2026continual,
+  title={Continual Learning via Activation Modulation},
+  author={Mehendale, Shlok and Paul, Soumava and Kaushik, Prakhar and Chaudhari, Shravan and Yuille, Alan},
+  journal={arXiv preprint arXiv:2612.30544},
+  year={2026}
+}</pre>
+            </div>
+            <p class="paper-tldr"><i>Protecting key activation directions cut <span style="white-space: nowrap;">Qwen3-1.7B’s</span> average forgetting by 22% across 15 tasks.</i></p>
           </td>
         </tr>
       </table>
@@ -1091,51 +1195,6 @@ th {
         </tr>
       </table>
 
-	      <table class="paper-entry hover-video-table joint-cycle" data-joint-cycle="syscon3d" data-topics="3d-understanding" data-type="preprint" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-	        <tr bgcolor="#ffffd0">
-	          <td style="padding:20px;width:25%;vertical-align:middle">
-	            <div class="ntp-teaser">
-	              <img class="teaser-poster" src="pubs/syscon3d_teaser.jpg" alt="Teaser figure: learned 3D backbones hallucinate dense geometry on cross-scene, repeated, and Gaussian-noise inputs.">
-	              <video class="teaser-video" muted loop playsinline webkit-playsinline preload="metadata">
-	                <source src="pubs/syscon3d_teaser.mp4" type="video/mp4">
-	                Your browser does not support the video tag.
-	              </video>
-	            </div>
-	          </td>
-	          <td width="67%" valign="top">
-	            <papertitle>Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</papertitle><br>
-	            <span class="joint-authors" data-joint-container="syscon3d">
-	              <span class="joint-author" data-group="syscon3d"><strong>Soumava Paul*</strong>,&nbsp;</span>
-	              <span class="joint-author" data-group="syscon3d"><a href="https://toshi2k2.github.io/" target="_blank">Prakhar Kaushik*</a>,&nbsp;</span>
-	            </span>
-	            <a href="https://www.cs.jhu.edu/~ayuille/" target="_blank">Alan Yuille</a>
-	            <br>
-	            <span class="venue-badge">arXiv 2026</span>
-	            <br>
-
-	              <div class="paper" id="syscon3d">
-	              <a href="javascript:toggleblock('syscon3dabs')"><font color="red">abstract</font></a> /
-	              <a shape="rect" href="javascript:togglebib('syscon3d')" class="togglebib"><font color="red">bibtex</font></a> /
-	              <a href="https://arxiv.org/abs/2605.18754" target="_blank"><font color="red">arXiv</font></a> /
-	              <a href="https://mvp18.github.io/3d-consistency-metrics" target="_blank"><font color="red">project page</font></a>
-	              <br>
-
-	              <p align="justify"> <i id="syscon3dabs" class="paper-abstract">Multiview 3D evaluation assumes that the images being scored are observations of one static 3D scene. This assumption can fail in NVS and sparse-view reconstruction: inputs or generated outputs may contain artifacts, outlier frames, repeated views, or noise, yet still receive high 3D consistency scores. Existing reference-based metrics require ground truth, while ground-truth-free metrics such as MEt3R depend on learned reconstruction backbones whose failure modes are poorly characterized. We study this reliability problem by comparing neural reconstruction priors with classical geometric verification. We introduce SysCON3D, a controlled robustness benchmark for multiview 3D consistency, and a parametric family that decomposes neural metrics into backbone, residual, and aggregation components. This family recovers MEt3R and yields variants up to 3&times; more robust. Our analysis shows that VGGT, MASt3R, DUSt3R, and Fast3R can hallucinate dense geometry and cross-view support for unrelated scenes, repeated images, and random noise. We introduce COLMAP-based metrics that use matches, registration, dense support, and reconstruction failure as failure-aware consistency signals. On real NVS outputs and a structured human study, these metrics achieve up to 4&times; higher correlation with human judgments than MEt3R.</i></p>
-
-    <pre xml:space="preserve">
-      @article{paul2026views,
-        title={Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate},
-        author={Paul, Soumava and Kaushik, Prakhar and Yuille, Alan},
-        journal={arXiv preprint arXiv:2605.18754},
-        year={2026}
-      }
-    </pre>
-	              </div>
-	              <p class="paper-tldr"><i>An automatic, ground-truth-free way to judge whether multi-view images are consistent with one 3D scene.</i></p>
-	          </td>
-	        </tr>
-	      </table>
-
 	      <table class="paper-entry joint-cycle" data-joint-cycle="ntp" data-topics="3d-understanding" data-type="conference" width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
 	        <tr bgcolor="#ffffd0">
 	          <td style="padding:20px;width:25%;vertical-align:middle">
@@ -1172,7 +1231,9 @@ th {
               <div class="paper" id="ntp">
               <a href="javascript:toggleblock('ntpabs')"><font color="red">abstract</font></a> /
               <a shape="rect" href="javascript:togglebib('ntp')" class="togglebib"><font color="red">bibtex</font></a> /
-              <a href="https://arxiv.org/abs/2512.18003" target="_blank"><font color="red">arXiv</font></a> / 
+              <a href="https://www.openaccess.thecvf.com/content/CVPR2026F/html/Paul_Name_That_Part_3D_Part_Segmentation_and_Naming_CVPRF_2026_paper.html" target="_blank"><font color="red">proceedings</font></a> /
+              <a href="https://arxiv.org/abs/2512.18003" target="_blank"><font color="red">arXiv</font></a> /
+              <a href="https://github.com/mvp18/name-that-part" target="_blank"><font color="red">code</font></a> /
               <a href="https://name-that-part.github.io" target="_blank"><font color="red">project page</font></a>
               <br>
 
@@ -1621,7 +1682,7 @@ th {
               are <a href="https://www.youtube.com/watch?v=C-CefuZ6h1k" target="_blank">Son Heung-min</a> and <a href="https://www.youtube.com/watch?v=RDsxKXa0PbA" target="_blank">Zlatan Ibrahimović</a>.
             </li>
             <li>I keep a running list of the movies and TV shows I watch on <a href="https://www.imdb.com/user/p.vi2qpufqjk3n3ibtukivd2myva/ratings/?sort=top_rated%2Cdesc" target="_blank">IMDb</a>,
-              where the ratings are purely my personal opinions. Someday I'll write down my thoughts on them too, once the laziness wears off.</li>
+              where the ratings are purely my personal opinions. Someday I hope to feel motivated enough to jot down my thoughts on them too.</li>
             <li>In an earlier life, I could <a href="data/deception.pdf">write</a>.</li>
             </ul>
         </td></tr>
@@ -2087,10 +2148,11 @@ hideallbibs();
   hideblock('hexelsabs');
 </script>
 <script xml:space="preserve" language="JavaScript">
-  hideblock('fureabs');
+  hideblock('syscon3dabs');
 </script>
 <script xml:space="preserve" language="JavaScript">
-  hideblock('syscon3dabs');
+  hideblock('activation-modulation-abs');
+  hideblock('fureabs');
 </script>
 <script xml:space="preserve" language="JavaScript">
   hideblock('ntpabs');
