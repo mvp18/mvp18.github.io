@@ -357,18 +357,46 @@ td[bgcolor] {
   aspect-ratio: 1 / 1;
 }
 
+.profile-pic-frame a,
 .profile-pic-frame img {
+  display: block;
   width: 100%;
   border-radius: 50%;
   cursor: zoom-in;
 }
 
 .profile-note {
-  margin: 10px 0 0;
+  display: grid;
+  margin: 0;
+  padding-top: 10px;
   font-family: var(--mono-font);
   font-size: 12.5px;
   color: var(--muted-text-color);
   text-align: center;
+}
+
+/* Reserve the same space for both captions so the portrait stays still. */
+.profile-note span {
+  grid-area: 1 / 1;
+}
+
+.profile-demo {
+  font: 14px/1.4 'Titillium Web', Verdana, Helvetica, sans-serif;
+  text-wrap: balance;
+}
+
+.profile-demo a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-demo,
+.profile-preview:is(.show-demo, :focus-within) .profile-refresh {
+  visibility: hidden;
+}
+
+.profile-preview:is(.show-demo, :focus-within) .profile-demo {
+  visibility: visible;
 }
 
 /* Paper filters: chips under "ls research/" filter the papers by topic and type. */
@@ -630,6 +658,16 @@ table[width="100%"][align="center"] {
     font-size: 14px;
   }
 
+  .profile-preview {
+    max-width: 288px;
+    margin: 0 auto;
+  }
+
+  .profile-pic-frame {
+    width: min(52vw, 240px);
+    margin: 0 auto;
+  }
+
   .profile-note {
     font-size: 14px;
   }
@@ -697,19 +735,79 @@ table[width="100%"][align="center"] {
 
 :root.dark-mode {
   color-scheme: dark;
-  --prompt-color: #3fb950;
-  --red-link-color: #f47067;
-  --venue-background: rgba(63, 185, 80, 0.18);
-  --venue-text-color: #3fb950;
-  --bg-color: #121212;
-  --surface-color: #1f1f1f;
-  --text-color: #f5f5f5;
-  --muted-text-color: #cccccc;
-  --link-color: #8ab4f8;
-  --link-hover-color: #fdd663;
-  --accent-color: #a7c5ff;
-  --highlight-background: rgba(63, 185, 80, 0.09);
-  --border-color: #333333;
+  --bg-color: #1b1a19;
+  --surface-color: var(--bg-color);
+  --control-background: #272521;
+  --text-color: #e2ddd4;
+  --muted-text-color: #c1bcb3;
+  --link-color: #f4c989;
+  --link-hover-color: #ffedc2;
+  --accent-color: #fff7e6;
+  --highlight-background: transparent;
+  --highlight-accent: #ffc365;
+  --border-color: #746857;
+  --prompt-color: #ffbd62;
+  --red-link-color: #a7d7ce;
+  --venue-background: #3d3020;
+  --venue-text-color: #ffcf84;
+}
+
+.dark-mode :is(pageheading, heading, sectionheading, strong) {
+  color: var(--accent-color);
+}
+
+.dark-mode .scrollable-list li > strong:first-child,
+.dark-mode .paper-tldr,
+.dark-mode div > em {
+  color: var(--muted-text-color);
+}
+
+/* Use the same representative-paper markers and filter state as the light theme. */
+.dark-mode .paper-entry {
+  box-shadow: inset 0 1px #39352e;
+}
+
+.dark-mode body:not(.papers-filtered) span.highlight {
+  color: var(--highlight-accent);
+}
+
+.dark-mode body:not(.papers-filtered) :is(.paper-list tr[bgcolor] papertitle, span.highlight)::before {
+  content: "★\00a0";
+  color: var(--highlight-accent);
+}
+
+.dark-mode :is(.filter-chip[aria-pressed="false"], pre, .theme-toggle-button) {
+  background-color: var(--control-background);
+}
+
+.dark-mode .chip-count {
+  opacity: 0.9;
+}
+
+.dark-mode .filter-chip.is-empty {
+  opacity: 1;
+  color: #aaa294;
+  border-style: dashed;
+}
+
+.dark-mode .theme-toggle-button:hover {
+  background-color: var(--link-color);
+  color: var(--bg-color);
+}
+
+.dark-mode a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark-mode a:is(:hover, :focus-visible) font {
+  color: var(--link-hover-color);
+}
+
+.dark-mode :is(a, button):focus-visible {
+  outline: 2px solid var(--link-hover-color);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
 .joint-authors {
@@ -777,7 +875,7 @@ th {
   <link rel="icon" type="image/png" href="images/jhu_logo_light.png" media="(prefers-color-scheme: dark)">
   <script type="text/javascript" src="js/hidebib.js"></script>
   <title>Soumava Paul</title>
-  <meta name="description" content="Soumava Paul — PhD student at Johns Hopkins University, working on computer vision and 3D reconstruction.">
+  <meta name="description" content="Soumava Paul — 3D vision researcher and Ph.D. student at Johns Hopkins University.">
   <!-- schema.org structured data: tells search engines who this page is about and which profiles are the same person -->
   <script type="application/ld+json">
   {
@@ -792,7 +890,7 @@ th {
       "alternateName": "mvp18",
       "url": "https://mvp18.github.io/",
       "image": "https://mvp18.github.io/images/profile_pics/circle/pic_0005.jpg",
-      "description": "3D vision researcher and Ph.D. student at Johns Hopkins University",
+      "description": "3D and 4D computer vision researcher and Ph.D. student in Computer Science at Johns Hopkins University.",
       "jobTitle": "Ph.D. Student",
       "hasOccupation": {
         "@type": "Occupation",
@@ -812,10 +910,19 @@ th {
         {
           "@type": "CollegeOrUniversity",
           "name": "Indian Institute of Technology Kharagpur",
-          "url": "http://www.iitkgp.ac.in/"
+          "url": "https://www.iitkgp.ac.in/"
         }
       ],
-      "knowsAbout": ["Computer Vision", "3D Reconstruction", "3D Part Segmentation", "Generative Modeling", "Physical Reasoning"],
+      "knowsAbout": [
+        "Computer Vision",
+        "3D Reconstruction",
+        "4D Computer Vision",
+        "Novel View Synthesis",
+        "3D Part Segmentation",
+        "Generative Modeling",
+        "Physical Reasoning",
+        "Continual Learning"
+      ],
       "sameAs": [
         "https://scholar.google.com/citations?user=DK7mUVEAAAAJ",
         "https://orcid.org/0000-0002-6113-8084",
@@ -898,9 +1005,15 @@ th {
             </a>
           </p>
         </td>
-        <td style="padding:2.5%;width:40%;max-width:40%">
-          <div id="profile-pic" class="profile-pic-frame">
-            <noscript><a href="images/profile_pics/pic_0006.jpg"><img src="images/profile_pics/circle/pic_0006.jpg" alt="Photo of Soumava Paul"></a></noscript>
+        <td style="padding:2.5%;width:40%">
+          <div class="profile-preview">
+            <div id="profile-pic" class="profile-pic-frame">
+              <noscript><a href="images/profile_pics/pic_0006.jpg"><img src="images/profile_pics/circle/pic_0006.jpg" alt="Photo of Soumava Paul"></a></noscript>
+            </div>
+            <p class="profile-note">
+              <span class="profile-refresh">Refresh for a novel view.</span>
+              <span class="profile-demo">Check out <a href="https://honeycomb-surfels.github.io/" target="_blank" rel="noopener">Honeycomb Surfels</a> to animate your own images.</span>
+            </p>
           </div>
           <script>
             // Shuffle-bag: each load shows the next pic from a shuffled queue kept in localStorage,
@@ -938,13 +1051,37 @@ th {
               var link = document.createElement('a');
               link.href = 'images/profile_pics/' + pic + '.jpg';
               var img = document.createElement('img');
-              img.src = 'images/profile_pics/circle/' + pic + '.jpg';
+              var portrait = 'images/profile_pics/circle/' + pic + '.jpg';
+              img.src = portrait;
               img.alt = 'Photo of Soumava Paul';
               link.appendChild(img);
               document.getElementById('profile-pic').appendChild(link);
+
+              // Fetch only the current portrait's one-shot animation, and only on hover.
+              var preview = link.closest('.profile-preview');
+              var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+              function restorePortrait() {
+                img.onerror = null;
+                img.src = portrait;
+              }
+              function stopDemo() {
+                restorePortrait();
+                preview.classList.remove('show-demo');
+              }
+              link.addEventListener('pointerenter', function (event) {
+                if (event.pointerType === 'touch' || motion.matches) return;
+                preview.classList.add('show-demo');
+                img.onerror = stopDemo;
+                img.src = 'data/hexels/' + pic + '.gif';
+              });
+              link.addEventListener('pointerleave', restorePortrait);
+              // Keep the project link available across the gap below the circle.
+              preview.addEventListener('pointerleave', function () {
+                preview.classList.remove('show-demo');
+              });
+              motion.addEventListener('change', stopDemo);
             })();
           </script>
-          <p class="profile-note">Refresh for a novel view.</p>
         </td></tr>
       
       </table>
@@ -957,7 +1094,7 @@ th {
                     <div class="scrollable-list">
                         <ul>
                             <li><strong>[Dec 2026]</strong><span class="news-text">3 papers accepted to <a href="https://iclr.cc/Conferences/2027" target="_blank">ICLR 2027</a>! Check out <a href="https://honeycomb-surfels.github.io/" target="_blank">Honeycomb Surfels</a>, <a href="https://mvp18.github.io/3d-consistency-metrics/" target="_blank">3D metrics</a>, and <a href="https://astra-vision.github.io/NewtPhys/" target="_blank">NewtPhys</a>.</span></li>
-                            <li><strong>[Jul 2026]</strong><span class="news-text">Attending <a href="https://neurips.cc/Conferences/2026" target="_blank">Neurips 2026</a> in Atlanta, GA.</span></li>
+                            <li><strong>[Dec 2026]</strong><span class="news-text">Attending <a href="https://neurips.cc/Conferences/2026" target="_blank">Neurips 2026</a> in Atlanta, GA.</span></li>
                             <li><strong>[Jul 2026]</strong><span class="news-text">Attending <a href="https://icvss.dmi.unict.it/icvss2026/" target="_blank">ICVSS 2026</a> in Sicily, Italy.</span></li>
                             <li><strong>[Jun 2026]</strong><span class="news-text">Joined the <a href="https://www.nec-labs.com/research/media-analytics/" target="_blank">Media Analytics</a> group at <a href="https://www.nec-labs.com/" target="_blank">NEC Laboratories America</a> as a research intern.</span></li>
                             <li><strong>[May 2026]</strong><span class="news-text">Recognized as <a href="https://x.com/CVPR/status/2056432742208876945" target="_blank">outstanding reviewer</a> for CVPR 2026.</span></li>
@@ -985,7 +1122,7 @@ th {
           <tr><td style="padding:10px;width:100%;vertical-align:middle">
             <heading>ls research/<span data-ls-args></span></heading>
             <p>
-              I am interested in 3D and 4D computer vision, specifically topics at the intersection of 3D reconstruction, primitives, metrics, parts, materials, generative models, and world models for physics-grounded reasoning. In earlier years, my research spanned topics in domain generalization, zero-shot learning, music information retrieval and medical imaging. 
+              I am interested in topics at the intersection of 3D reconstruction, primitives, metrics, parts, materials, relighting, generative models, and world models for physics-grounded reasoning. In earlier years, my research spanned topics in domain generalization, zero-shot learning, music information retrieval and medical imaging. 
               Representative papers are <span class="highlight">highlighted</span>.
             </p>
             <!-- Shown by the paper-filter script at the end of the body; chip counts are filled in there. -->
@@ -1683,7 +1820,7 @@ th {
               are <a href="https://www.youtube.com/watch?v=C-CefuZ6h1k" target="_blank">Son Heung-min</a> and <a href="https://www.youtube.com/watch?v=RDsxKXa0PbA" target="_blank">Zlatan Ibrahimović</a>.
             </li>
             <li>I keep a running list of the movies and TV shows I watch on <a href="https://www.imdb.com/user/p.vi2qpufqjk3n3ibtukivd2myva/ratings/?sort=top_rated%2Cdesc" target="_blank">IMDb</a>,
-              where the ratings are purely my personal opinions. Someday I hope to feel motivated enough to jot down my thoughts on them too.</li>
+              where the ratings are purely my personal opinions. Someday I hope to feel motivated enough to jot down my thoughts on them as well.</li>
             <li>In an earlier life, I could <a href="data/deception.pdf">write</a>.</li>
             </ul>
         </td></tr>
@@ -1703,7 +1840,8 @@ th {
         <tr>
           <td style="padding:0px">
             <br>
-            <p style="text-align:right;font-size:small;">
+            <p style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:small;">
+              <span style="color:var(--muted-text-color);">Last updated <time datetime="2026-12">December 2026</time></span>
               <a href="https://github.com/jonbarron/website" target="_blank">Imitation is the most sincere form of flattery</a>
             </p>
           </td>
